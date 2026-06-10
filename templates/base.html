@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Review & Watchlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+
+    <a class="navbar-brand" href="{% url 'home' %}">
+        🎬 MovieSite
+    </a>
+
+    <div class="navbar-nav ms-auto">
+
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'movies:list' %}">Movies</a>
+
+        <ul class="navbar-nav ms-auto">
+
+    <li class="nav-item">
+
+        <a class="nav-link"
+           href="{% url 'recommendations' %}">
+
+           Recommendations
+
+        </a>
+
+    </li>
+
+</ul>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'watchlist:my_watchlist' %}">
+        Watchlist
+    </a>
+</li>
+
+        {% if user.is_authenticated %}
+        <div class="dropdown ms-3">
+            <button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                👤 {{ user.username }}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+        </div>
+        {% else %}
+            <a class="btn btn-outline-light ms-3" href="{% url 'login' %}">Login</a>
+        {% endif %}
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div>
+    {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

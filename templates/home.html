@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION (like your image) -->
+<div class="position-relative text-center text-white">
+
+    <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4"
+         class="img-fluid w-100"
+         style="height: 500px; object-fit: cover; filter: brightness(40%);">
+
+    <div class="position-absolute top-50 start-50 translate-middle">
+
+        <h1 class="display-3 fw-bold">MOVIES</h1>
+
+        <p class="lead">
+            Search, Review, Rate & Build Your Watchlist
+        </p>
+
+        <a href="{% url 'movies:list' %}" class="btn btn-success btn-lg">
+            Explore Movies →
+        </a>
+
+    </div>
+</div>
+
+<!-- FEATURE CARDS -->
+<div class="container mt-5">
+
+    <div class="row text-center">
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h4>🎬 Movies</h4>
+                <p>Browse latest movies with details & genres</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h4>⭐ Ratings</h4>
+                <p>Give star ratings & write reviews</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h4>📌 Watchlist</h4>
+                <p>Save movies you want to watch later</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <div class="card bg-dark text-light shadow-lg border-0 p-3">
+        <div class="row g-4 align-items-start">
+
+            <!-- Poster -->
+            <div class="col-md-4 text-center">
+                <img src="{{ movie.poster.url }}"
+                     class="img-fluid rounded shadow"
+                     alt="{{ movie.title }}">
+            </div>
+
+            <!-- Info -->
+            <div class="col-md-8">
+
+                <h1 class="text-warning fw-bold">
+                    {{ movie.title }}
+                </h1>
+
+                <p class="text-muted">
+                    📅 Release Date: {{ movie.release_date }}
+                </p>
+
+                <p class="text-light">
+                    {{ movie.description }}
+                </p>
+                <p class="text-warning fs-5">
+    ⭐ Average Rating:
+    {{ movie.avg_rating|floatformat:1 }}/5
+</p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Genres -->
+    <div class="mt-5">
+        <h4 class="border-start border-warning border-4 ps-3 mb-3 text-black">
+            🎭 Genres
+        </h4>
+
+        <div class="d-flex flex-wrap gap-2">
+            {% for genre in movie.genres.all %}
+                <span class="badge bg-secondary px-3 py-2 rounded-pill">
+                    {{ genre.name }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Cast -->
+    <div class="mt-4">
+        <h4 class="border-start border-warning border-4 ps-3 mb-3 text-black">
+            🎬 Cast
+        </h4>
+
+        <div class="d-flex flex-wrap gap-2">
+            {% for actor in movie.cast.all %}
+                <span class="badge bg-dark border px-3 py-2 rounded-pill">
+                    {{ actor.name }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+   <button type="submit"
+        class="btn {% if is_in_watchlist %}btn-danger{% else %}btn-warning{% endif %}">
+
+    {% if is_in_watchlist %}
+        Remove from Watchlist
+    {% else %}
+        Add to Watchlist
+    {% endif %}
+
+</button>
+</form>
+
+<div class="d-flex justify-content-between align-items-center mt-5">
+
+    <h4 class="border-start border-warning border-4 ps-3 mb-3 text-black">
+        💬 Reviews
+    </h4>
+
+    <a href="{% url 'add_review' movie.id %}" class="btn btn-warning">
+        + Add Review
+    </a>
+
+</div>
+
+    <!-- Reviews / Comments -->
+<div class="mt-5">
+
+    {% comment %} <h4 class="border-start border-warning border-4 ps-3 mb-3 text-black">
+        💬 Reviews
+    </h4> {% endcomment %}
+
+    {% for review in reviews %}
+        <div class="card bg-dark text-light p-3 mb-2">
+
+            <strong>👤 {{ review.user.username }}</strong>
+
+            <p>⭐ Rating: {{ review.rating }}/5</p>
+
+            <p>{{ review.comment }}</p>
+
+        </div>
+
+    {% empty %}
+        <p class="text-muted">No reviews yet</p>
+    {% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

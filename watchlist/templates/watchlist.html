@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <h1 class="text-warning mb-4">⭐ My Watchlist</h1>
+
+    {% for item in movies %}
+
+        <div class="card bg-dark text-light p-3 mb-3">
+
+            <h3>{{ item.movie.title }}</h3>
+
+           <a href="{% url 'movies:movie_detail' item.movie.id %}"
+   class="btn btn-warning btn-sm mt-2">
+    View Movie
+</a>
+        </div>
+
+    {% empty %}
+        <p class="text-muted">No movies in watchlist</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
